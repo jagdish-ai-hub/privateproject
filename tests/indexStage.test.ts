@@ -118,10 +118,10 @@ describe('isIndexable', () => {
     expect(codeOfSlug('parag-parikh-flexi-cap-fund-direct-plan-growth-122639')).toBe(122639);
     expect(codeOfSlug('no-code-here')).toBeNull();
   });
-  it('the hand-picked list has 10 to 20 distinct codes', () => {
+  it('the released list has distinct codes and stays small (a staged release, not the whole site)', () => {
     expect(new Set(EARLY_FUND_CODES).size).toBe(EARLY_FUND_CODES.length);
     expect(EARLY_FUND_CODES.length).toBeGreaterThanOrEqual(10);
-    expect(EARLY_FUND_CODES.length).toBeLessThanOrEqual(20);
+    expect(EARLY_FUND_CODES.length).toBeLessThanOrEqual(250);
   });
   it('every group is covered, so the sitemap files add up to the open pages', () => {
     expect([...GROUPS].sort()).toEqual(['en', 'funds', 'hi', 'lists']);
