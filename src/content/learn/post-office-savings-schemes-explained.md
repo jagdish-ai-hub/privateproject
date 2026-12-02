@@ -4,7 +4,7 @@ description: "A plain guide to Post Office savings schemes: how MIS, RD, time de
 group: "Government schemes"
 order: 22
 datePublished: "2026-10-13"
-dateModified: "2026-11-19"
+dateModified: "2026-12-02"
 related: ["small-savings-schemes-compared", "ppf-explained", "mutual-fund-taxation-india"]
 faqs:
   - question: "Which Post Office scheme pays a monthly income?"
@@ -43,7 +43,7 @@ Post offices offer a set of savings schemes backed by the Government of India. T
 ## Schemes that grow and pay at the end
 
 - **National Savings Certificate (NSC)**: a 5-year certificate. Interest compounds every year and is paid with the deposit at maturity. There is no upper limit. [NSC calculator](/schemes/nsc-calculator/).
-- **Kisan Vikas Patra (KVP)**: your money doubles in a fixed number of months, set by the rate at the time you buy. [KVP calculator](/schemes/kvp-calculator/).
+- **Kisan Vikas Patra (KVP)**: your money doubles in a fixed number of months, set by the rate at the time you buy. [KVP calculator](https://kvp.mutualfundcompare.in/).
 
 ## Schemes where you save or lock in
 

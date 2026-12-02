@@ -6,7 +6,6 @@ const SLUGS = [
   'sukanya-samriddhi-calculator',
   'scss-calculator',
   'nsc-calculator',
-  'kvp-calculator',
   'post-office-mis-calculator',
   'post-office-rd-calculator',
   'post-office-fd-calculator',
@@ -42,9 +41,18 @@ test('PPF reproduces the published figure and responds to inputs', async ({ page
   expect(monthly).not.toBe('₹40,68,209');
 });
 
-test('KVP has a fixed rate, so no rate field; other schemes have one', async ({ page }) => {
-  await page.goto('/schemes/kvp-calculator/');
-  await expect(page.getByTestId('scheme-calculator').getByText(/notified/i)).toHaveCount(0);
+test('the KVP calculator has moved to its own subdomain: no page here, and every link goes straight there', async ({ page }) => {
+  expect((await page.request.get('/schemes/kvp-calculator/')).status()).toBe(404);
+  expect((await page.request.get('/hi/schemes/kvp-calculator/')).status()).toBe(404);
+  await page.goto('/schemes/');
+  await expect(page.getByRole('link', { name: /KVP/ }).first()).toHaveAttribute('href', 'https://kvp.mutualfundcompare.in/');
+  await page.goto('/hi/schemes/');
+  await expect(page.getByRole('link', { name: /KVP|किसान/ }).first()).toHaveAttribute('href', 'https://kvp.mutualfundcompare.in/hi/');
+  await page.goto('/schemes/ppf-calculator/');
+  await expect(page.getByRole('link', { name: 'KVP calculator' })).toHaveAttribute('href', 'https://kvp.mutualfundcompare.in/');
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'KVP calculator' })).toHaveAttribute('href', 'https://kvp.mutualfundcompare.in/');
+  // a calculator that has a rate still shows its rate field
   await page.goto('/schemes/nsc-calculator/');
   await expect(page.getByTestId('scheme-calculator').getByText(/notified/i)).toBeVisible();
 });

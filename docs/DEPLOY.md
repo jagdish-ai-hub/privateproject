@@ -51,10 +51,10 @@ language switch still link to it. Rules and code: `src/lib/indexStage.ts`.
 
 | `INDEX_STAGE` | Open to Google | Pages |
 |---|---|---|
-| `en` (default, also when empty) | the hand-written English pages: home, compare, calculators, schemes, guides, about, author, legal | 74 |
-| `core` | + the Hindi pages, + the 50 category pages, + 100 released fund pages (`src/data/earlyFunds.ts`, in batches) | 291 |
-| `lists` | + the 55 fund-house pages | 346 |
-| `funds` | + the largest funds by fund size; how many is `INDEX_FUNDS` (default 250) | 346 + N (the released funds count once) |
+| `en` (default, also when empty) | the hand-written English pages: home, compare, calculators, schemes, guides, about, author, legal | 73 |
+| `core` | + the Hindi pages (66), + the 50 category pages, + 100 released fund pages (`src/data/earlyFunds.ts`, in batches) | 289 |
+| `lists` | + the 55 fund-house pages | 344 |
+| `funds` | + the largest funds by fund size; how many is `INDEX_FUNDS` (default 250) | 344 + N (the released funds count once) |
 | `all` | + every fund page | about 2,080 |
 
 The shared `/fund/?code=…` page is never listed. A mistyped value (for example `everything`) stops the
@@ -159,3 +159,12 @@ Expect a short dip in search traffic while Google follows the redirects. Do not 
 
 The site must not recommend funds or claim to be a SEBI-registered adviser. If you ever want to
 recommend or rate funds, take professional advice on SEBI's investment adviser and research analyst rules first.
+
+## Calculators on their own subdomain
+
+The KVP calculator lives at `https://kvp.mutualfundcompare.in/` (English) and `/hi/` (Hindi). It is not built by this site:
+
+- `src/data/movedPages.ts` records which scheme pages moved; the hubs, the "other schemes" lists, the home page and the guides link straight to the new address.
+- `public/_redirects` sends the old addresses (`/schemes/kvp-calculator/` and `/hi/schemes/kvp-calculator/`, with and without the trailing slash) to the new ones with a 301. Cloudflare reads this file from the deployed site; `tests/movedPages.test.ts` keeps it in step with `movedPages.ts`.
+- The page is in no sitemap here. A sitemap can only list addresses of its own host, so the subdomain needs its own sitemap and its own canonical and hreflang addresses on `kvp.mutualfundcompare.in`. Check this in Search Console: when last looked at (2 December 2026) that site named `kvpcalculator.in` as its canonical address.
+

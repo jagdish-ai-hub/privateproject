@@ -4,7 +4,7 @@ description: "PPF, सुकन्या समृद्धि, NSC, KVP, SCSS, 
 group: "Government schemes"
 order: 23
 datePublished: "2026-10-13"
-dateModified: "2026-11-19"
+dateModified: "2026-12-02"
 related: ["ppf-explained", "sukanya-samriddhi-yojana-explained", "post-office-savings-schemes-explained", "ppf-vs-mutual-funds"]
 faqs:
   - question: "किस सरकारी बचत योजना की ब्याज दर सबसे ऊँची है?"
@@ -29,7 +29,7 @@ faqs:
 | [PPF](/hi/schemes/ppf-calculator/) | लंबी अवधि की टैक्स-मुक्त बचत | टैक्स-मुक्त | 15 साल, बढ़ाई जा सकती है | सालाना जुड़ता है, बैलेंस के साथ बढ़ता है |
 | [सुकन्या समृद्धि](/hi/schemes/sukanya-samriddhi-calculator/) | बेटी का भविष्य | टैक्स-मुक्त | 21 साल | सालाना जुड़ता है, बैलेंस के साथ बढ़ता है |
 | [NSC](/hi/schemes/nsc-calculator/) | 5 साल में एकमुश्त रकम | करयोग्य | 5 साल | सालाना चक्रवृद्धि, परिपक्वता पर मिलता है |
-| [KVP](/hi/schemes/kvp-calculator/) | पैसा जो तय अवधि में दोगुना हो | करयोग्य | तय महीने | सालाना चक्रवृद्धि, परिपक्वता पर मिलता है |
+| [KVP](https://kvp.mutualfundcompare.in/hi/) | पैसा जो तय अवधि में दोगुना हो | करयोग्य | तय महीने | सालाना चक्रवृद्धि, परिपक्वता पर मिलता है |
 | [SCSS](/hi/schemes/scss-calculator/) | वरिष्ठों के लिए नियमित आमदनी | करयोग्य | 5 साल, 3-3 साल के लिए बढ़ाई जा सकती है | हर तिमाही मिलता है |
 | [पोस्ट ऑफिस MIS](/hi/schemes/post-office-mis-calculator/) | नियमित मासिक आमदनी | करयोग्य | 5 साल | हर महीने मिलता है |
 | [पोस्ट ऑफिस RD](/hi/schemes/post-office-rd-calculator/) | हर महीने एक तय रकम बचाना | करयोग्य | 5 साल | तिमाही चक्रवृद्धि |
@@ -59,7 +59,7 @@ faqs:
 | उदाहरण | हर महीने ₹5,000 → 5 साल बाद लगभग ₹3,56,829, ₹3,00,000 जमा पर | ₹3,00,000 → 115 महीने बाद ₹6,00,000 |
 | जल्दी निकलना | 3 साल बाद, कम दर पर | 2 साल 6 महीने बाद, दोगुने से कम |
 
-हर महीने की आय से बचत बनानी हो तो RD चुनें; ऐसी एकमुश्त रकम के लिए KVP जो लगभग दस साल नहीं चाहिए। दोनों पर टैक्स लगता है और किसी पर टैक्स छूट नहीं मिलती। [RD कैलकुलेटर](/hi/schemes/post-office-rd-calculator/) और [KVP कैलकुलेटर](/hi/schemes/kvp-calculator/) आज़माएँ।
+हर महीने की आय से बचत बनानी हो तो RD चुनें; ऐसी एकमुश्त रकम के लिए KVP जो लगभग दस साल नहीं चाहिए। दोनों पर टैक्स लगता है और किसी पर टैक्स छूट नहीं मिलती। [RD कैलकुलेटर](/hi/schemes/post-office-rd-calculator/) और [KVP कैलकुलेटर](https://kvp.mutualfundcompare.in/hi/) आज़माएँ।
 
 ## RD बनाम SCSS
 

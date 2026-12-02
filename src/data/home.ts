@@ -3,6 +3,7 @@
  * Every href points to a page that exists (scripts/check-site.mjs fails the build otherwise).
  */
 import type { Faq } from '../lib/seo.ts';
+import { schemeHref } from './movedPages.ts';
 
 /** A labelled link. */
 export interface HomeLink { label: string; href: string }
@@ -27,7 +28,7 @@ export const HOME_CALCULATORS: { group: string; links: HomeLink[] }[] = [
       { label: 'PPF calculator', href: '/schemes/ppf-calculator/' },
       { label: 'Sukanya Samriddhi calculator', href: '/schemes/sukanya-samriddhi-calculator/' },
       { label: 'NSC calculator', href: '/schemes/nsc-calculator/' },
-      { label: 'KVP calculator', href: '/schemes/kvp-calculator/' },
+      { label: 'KVP calculator', href: schemeHref('kvp-calculator', 'en') },
       { label: 'SCSS calculator', href: '/schemes/scss-calculator/' },
       { label: 'Post Office MIS calculator', href: '/schemes/post-office-mis-calculator/' },
       { label: 'Post Office RD calculator', href: '/schemes/post-office-rd-calculator/' },

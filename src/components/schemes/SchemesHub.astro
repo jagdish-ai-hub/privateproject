@@ -4,6 +4,7 @@
  * scheme in one table, with how interest is paid, the term and a link to each calculator.
  */
 import { SMALL_SAVINGS, ratesMayBeStale } from '../../data/small-savings.ts';
+import { schemeHref } from '../../data/movedPages.ts';
 import type { SchemeKind, SchemePage } from '../../lib/schemeContent.ts';
 
 interface Props { lang: 'en' | 'hi'; pages: SchemePage[]; summary: Record<SchemeKind, { rate: string; how: string; term: string }> }
@@ -33,7 +34,7 @@ const stale = ratesMayBeStale(new Date().toISOString().slice(0, 10));
       {pages.map((p) => (
         <tr class="border-b border-line last:border-0 hover:bg-subtle">
           <td class="px-3 py-2.5">
-            <a class="font-medium hover:underline" href={`${base}${p.slug}/`}>{p.h1}</a>
+            <a class="font-medium hover:underline" href={schemeHref(p.slug, lang)}>{p.h1}</a>
             <span class="mt-0.5 block text-xs text-muted md:hidden">{summary[p.kind].how} · {summary[p.kind].term}</span>
           </td>
           <td class="num whitespace-nowrap px-3 py-2.5 text-right">{summary[p.kind].rate}</td>

@@ -4,7 +4,7 @@ description: "पोस्ट ऑफिस बचत योजनाओं क�
 group: "Government schemes"
 order: 22
 datePublished: "2026-10-13"
-dateModified: "2026-11-19"
+dateModified: "2026-12-02"
 related: ["small-savings-schemes-compared", "ppf-explained", "mutual-fund-taxation-india"]
 faqs:
   - question: "कौन-सी पोस्ट ऑफिस योजना हर महीने आमदनी देती है?"
@@ -43,7 +43,7 @@ faqs:
 ## जो योजनाएँ बढ़ाकर अंत में देती हैं
 
 - **राष्ट्रीय बचत पत्र (NSC)**: 5 साल का प्रमाणपत्र। ब्याज हर साल चक्रवृद्धि होता है और परिपक्वता पर जमा के साथ मिलता है। कोई ऊपरी सीमा नहीं है। [NSC कैलकुलेटर](/hi/schemes/nsc-calculator/)।
-- **किसान विकास पत्र (KVP)**: आपका पैसा तय महीनों में दोगुना हो जाता है, जो ख़रीदते समय की दर से तय होता है। [KVP कैलकुलेटर](/hi/schemes/kvp-calculator/)।
+- **किसान विकास पत्र (KVP)**: आपका पैसा तय महीनों में दोगुना हो जाता है, जो ख़रीदते समय की दर से तय होता है। [KVP कैलकुलेटर](https://kvp.mutualfundcompare.in/hi/)।
 
 ## जहाँ आप बचाते या पैसा बाँध देते हैं
 

@@ -4,7 +4,7 @@ description: "Compare PPF, Sukanya Samriddhi, NSC, KVP, SCSS, Post Office MIS, R
 group: "Government schemes"
 order: 23
 datePublished: "2026-10-13"
-dateModified: "2026-11-19"
+dateModified: "2026-12-02"
 related: ["ppf-explained", "sukanya-samriddhi-yojana-explained", "post-office-savings-schemes-explained", "ppf-vs-mutual-funds"]
 faqs:
   - question: "Which government savings scheme has the highest interest rate?"
@@ -29,7 +29,7 @@ The government offers a handful of savings schemes. They are often listed togeth
 | [PPF](/schemes/ppf-calculator/) | Long-term, tax-free saving | Tax-free | 15 years, extendable | Credited yearly, grows with the balance |
 | [Sukanya Samriddhi](/schemes/sukanya-samriddhi-calculator/) | A girl child's future | Tax-free | 21 years | Credited yearly, grows with the balance |
 | [NSC](/schemes/nsc-calculator/) | A lump sum in 5 years | Taxable | 5 years | Compounds yearly, paid at maturity |
-| [KVP](/schemes/kvp-calculator/) | Money that doubles over a fixed period | Taxable | Fixed number of months | Compounds yearly, paid at maturity |
+| [KVP](https://kvp.mutualfundcompare.in/) | Money that doubles over a fixed period | Taxable | Fixed number of months | Compounds yearly, paid at maturity |
 | [SCSS](/schemes/scss-calculator/) | Regular income for seniors | Taxable | 5 years, extendable in 3-year blocks | Paid quarterly |
 | [Post Office MIS](/schemes/post-office-mis-calculator/) | Regular monthly income | Taxable | 5 years | Paid monthly |
 | [Post Office RD](/schemes/post-office-rd-calculator/) | Saving a fixed amount each month | Taxable | 5 years | Compounds quarterly |
@@ -59,7 +59,7 @@ They suit different money. A **Recurring Deposit** takes a fixed amount every mo
 | Example | ₹5,000 a month → about ₹3,56,829 after 5 years, on ₹3,00,000 deposited | ₹3,00,000 → ₹6,00,000 after 115 months |
 | Early exit | After 3 years, at a lower rate | After 2 years 6 months, for less than double |
 
-Choose the RD to build savings from your monthly income; choose KVP for a lump sum you will not need for nearly ten years. Both are taxable and neither gives a tax deduction. Try the [RD calculator](/schemes/post-office-rd-calculator/) and the [KVP calculator](/schemes/kvp-calculator/).
+Choose the RD to build savings from your monthly income; choose KVP for a lump sum you will not need for nearly ten years. Both are taxable and neither gives a tax deduction. Try the [RD calculator](/schemes/post-office-rd-calculator/) and the [KVP calculator](https://kvp.mutualfundcompare.in/).
 
 ## RD vs SCSS
 

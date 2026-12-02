@@ -11,6 +11,7 @@ import Faq from '../Faq.astro';
 import Byline from '../Byline.astro';
 import Sources from '../Sources.astro';
 import { REVIEWED_ON } from '../../data/author.ts';
+import { schemeHref } from '../../data/movedPages.ts';
 import { SCHEME_SOURCES } from '../../lib/sources.ts';
 import { SchemeCalculator } from './SchemeCalculator.tsx';
 import { SMALL_SAVINGS, ratesMayBeStale } from '../../data/small-savings.ts';
@@ -93,7 +94,7 @@ const currentRate = RATE[page.kind];
 <section class="mt-10" aria-labelledby="more-h">
   <h2 id="more-h" class="text-lg font-semibold tracking-tight">{L.moreH}</h2>
   <ul class="mt-3 flex flex-wrap gap-2">
-    {others.map((o) => <li><a class="inline-block rounded-md border border-line px-3 py-1.5 text-sm hover:bg-subtle" href={`${base}${o.slug}/`}>{o.name}</a></li>)}
+    {others.map((o) => <li><a class="inline-block rounded-md border border-line px-3 py-1.5 text-sm hover:bg-subtle" href={schemeHref(o.slug, lang)}>{o.name}</a></li>)}
     <li><a class="inline-block rounded-md border border-line px-3 py-1.5 text-sm font-medium hover:bg-subtle" href={base}>{L.all}</a></li>
   </ul>
 </section>

@@ -6,9 +6,11 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import SchemePageBody from '../../../components/schemes/SchemePageBody.astro';
 import { SCHEMES_HI as PAGES, SCHEME_SUMMARY_HI as SUMMARY } from '../../../lib/schemeContent.hi.ts';
 import { breadcrumbLd, calculatorLd, faqLd, webPageLd } from '../../../lib/seo.ts';
+import { isMovedScheme } from '../../../data/movedPages.ts';
 
 export function getStaticPaths() {
-  return PAGES.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
+  // A moved calculator (see src/data/movedPages.ts) has no page here: it is in no sitemap, and old links are redirected.
+  return PAGES.filter((p) => !isMovedScheme(p.slug)).map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
 }
 const { slug } = Astro.props;
 const page = PAGES.find((p) => p.slug === slug)!;

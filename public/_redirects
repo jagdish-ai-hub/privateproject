@@ -1,0 +1,6 @@
+# Redirects served by Cloudflare for the built site (Workers static assets read this file from the site root).
+# The KVP calculator moved to its own subdomain: see src/data/movedPages.ts. 301 = moved permanently.
+/schemes/kvp-calculator    https://kvp.mutualfundcompare.in/     301
+/schemes/kvp-calculator/   https://kvp.mutualfundcompare.in/     301
+/hi/schemes/kvp-calculator   https://kvp.mutualfundcompare.in/hi/   301
+/hi/schemes/kvp-calculator/  https://kvp.mutualfundcompare.in/hi/   301
