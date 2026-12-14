@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { slugify } from '../src/lib/slug.ts';
 
 test('learn index lists every guide in six groups, and each link works', async ({ page }) => {
   await page.goto('/learn/');
@@ -104,8 +105,16 @@ test('robots.txt welcomes AI crawlers and points to llms.txt; every address in l
   expect(text).toMatch(/^# Mutual Fund Compare/);
   const paths = [...text.matchAll(/https:\/\/mutualfundcompare\.in(\/[^\s)]*)/g)].map((m) => m[1].replace(/[.,]$/, ''));
   expect(paths.length).toBeGreaterThan(10);
+  // Fund and category pages depend on the data: a small CI sample may not contain the example fund or category.
+  const data = (await (await request.get('/data/screener.json')).json()) as { code: number[]; dict: { category: string[] } };
+  const codes = new Set(data.code);
+  const categories = new Set(data.dict.category.map((c) => slugify(c)));
   for (const path of new Set(paths)) {
     const [file] = path.split('#');
+    const fund = /^\/fund\/.*-(\d+)\/$/.exec(file);
+    const category = /^\/category\/([^/]+)\/$/.exec(file);
+    if (fund && !codes.has(Number(fund[1]))) continue;
+    if (category && !categories.has(category[1])) continue;
     const res = await request.get(file);
     expect(res.status(), `llms.txt links to ${path}`).toBe(200);
   }
