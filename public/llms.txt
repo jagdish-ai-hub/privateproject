@@ -1,8 +1,8 @@
 # Mutual Fund Compare
 
-> Mutual Fund Compare (https://mutualfundcompare.in) is a free website for Indian savers, in English and Hindi, with no sign-up. It compares Indian mutual funds using official AMFI data, and has calculators for investing, loans and Government savings schemes. Every figure is calculated from published data, every calculator shows its formula and a worked example, and every page names its sources. It gives general information, not investment advice.
+> Mutual Fund Compare (https://mutualfundcompare.in) is a free website for Indian savers, in English and Hindi, with no sign-up. It compares Indian mutual funds using official AMFI data, and has calculators for investing, loans and Government savings schemes. Every figure is calculated from published data, every calculator shows its formula and a worked example, and the data sources are named. It gives general information, not investment advice.
 
-Written and reviewed by Omm (JGRF Software), who is not a SEBI-registered investment adviser. Author details: https://mutualfundcompare.in/author/omm/
+Written and reviewed by Omm (JGRF Software). Author details: https://mutualfundcompare.in/author/omm/
 
 ## What you can use it for
 
@@ -25,12 +25,13 @@ Written and reviewed by Omm (JGRF Software), who is not a SEBI-registered invest
 - Fund data is rebuilt every night after AMFI publishes the day's NAVs. Each page shows the "NAV as of" date; equity NAVs are not declared on market holidays, so that date can be earlier than today.
 - The methods are written out so any number can be checked: how splits and bad data points are cleaned, how returns, SIP returns, volatility and drawdown are calculated, the 6.5% risk-free rate used for Sharpe and Sortino, and how peer rank is decided: https://mutualfundcompare.in/methodology/
 
-## Limits (please keep these when summarising)
+## Good to know when summarising
 
-- Past returns are not a forecast. Nothing here is a recommendation to buy or sell; lists such as "funds with highest returns" are facts about the past.
-- Fund pages do not show portfolio holdings or overlap, and the site has no live gold or fuel prices: users type their own prices into those calculators.
-- Calculator results that assume a future return (SIP, lumpsum, gold SIP) use a rate the user chooses; the defaults are only examples.
-- Fund, category and comparison pages are English only; calculators, scheme pages and guides also exist in Hindi (see the Hindi links below).
+- The figures are past returns, not a forecast, and the site gives information, not recommendations: lists such as "funds with highest returns" describe the past. The author is not a SEBI-registered investment adviser, and the site is not advice for any one person's situation.
+- Fund pages focus on figures worked out from NAV history, cost and size. For a fund's portfolio holdings, use its factsheet from the fund house.
+- The gold and fuel calculators use the price the user enters, because the site does not carry a live price feed.
+- The future-value calculators (SIP, lumpsum, gold SIP) use the return the user chooses; the defaults are examples.
+- Fund, category and comparison pages are in English; calculators, scheme pages and guides are also in Hindi (see the Hindi links below).
 
 ## How to cite
 

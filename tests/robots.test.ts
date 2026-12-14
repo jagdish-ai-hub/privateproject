@@ -20,6 +20,11 @@ describe('robots.txt', () => {
     expect(aiGroup).toContain('Allow: /');
   });
 
+  it('allows search and use in AI answers, and states nothing about AI training', () => {
+    expect(lines).toContain('Content-Signal: search=yes, ai-input=yes');
+    expect(txt).not.toContain('ai-train');
+  });
+
   it('points at the sitemap index and at llms.txt, with absolute addresses', () => {
     expect(lines).toContain('Sitemap: https://mutualfundcompare.in/sitemap-index.xml');
     expect(txt).toContain('https://mutualfundcompare.in/llms.txt');

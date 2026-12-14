@@ -68,7 +68,7 @@ export function robotsTxt(siteUrl: string, facts: RobotsFacts): string {
 
 User-agent: *
 Allow: /
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Content-Signal: search=yes, ai-input=yes
 
 ${AI_CRAWLERS.map((c) => `User-agent: ${c.agent}  # ${c.owner}`).join('\n')}
 Allow: /
