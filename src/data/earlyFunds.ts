@@ -5,6 +5,7 @@
  *  - batch 2 (29 Nov 2026): every other fund page linked from the home page (the screener's first rows, the
  *    highest-returns lists, the top funds by category, the popular comparisons);
  *  - batch 3 (29 Nov 2026): the next 20 largest equity, hybrid and index funds, to make 100 in all.
+ *  - batch 4 (14 Dec 2026): the next 30 largest equity, hybrid and index funds, to make 130 in all.
  * The list is fixed on purpose (not re-picked every night), so Google sees a stable set of pages.
  * AMFI scheme codes; a code that is not in the data is simply skipped.
  */
@@ -111,4 +112,36 @@ export const EARLY_FUND_CODES: readonly number[] = [
   119843, // SBI MULTI ASSET ALLOCATION FUND (Multi Asset Allocation)
   119071, // DSP Midcap Fund (Mid Cap)
   149368, // HDFC Multi Cap Fund (Multi Cap)
+  // Batch 4: the next 30 largest equity, hybrid and index funds (liquid, arbitrage and thematic funds left out).
+  147445, // Mirae Asset Midcap Fund (Mid Cap)
+  118419, // Bandhan Large & Mid Cap Fund (Large & Mid Cap)
+  120348, // Invesco India Contra Fund (Contra)
+  118535, // Franklin India Flexi Cap Fund (Flexi Cap)
+  140228, // Edelweiss Mid Cap Fund (Mid Cap)
+  120164, // Kotak Small Cap Fund (Small Cap)
+  120599, // ICICI Prudential Multi Cap Fund (Multi Cap)
+  151130, // HSBC Small Cap Fund (Small Cap)
+  119218, // DSP Large & Mid Cap Fund (Large & Mid Cap)
+  120722, // ICICI Prudential Focused Fund (Focused)
+  148457, // Nippon India Multi Asset Allocation Fund (Multi Asset Allocation)
+  144335, // Kotak Balanced Advantage Fund (Balanced Advantage)
+  145110, // Axis Large & Mid Cap Fund (Large & Mid Cap)
+  119242, // DSP ELSS Tax Saver Fund (ELSS (Tax Saver))
+  119060, // HDFC ELSS - Tax Saver Fund (ELSS (Tax Saver))
+  151113, // HSBC Value Fund (Value)
+  152064, // Kotak Multi Asset Allocation Fund (Multi Asset Allocation)
+  118803, // Nippon India ELSS Tax Saver Fund (ELSS (Tax Saver))
+  118525, // Franklin India Small Cap Fund (Small Cap)
+  119544, // Aditya Birla Sun Life ELSS Tax Saver Fund (ELSS (Tax Saver))
+  146130, // Canara Robeco Small Cap Fund (Small Cap)
+  120592, // ICICI Prudential ELSS - Tax Saver Fund (ELSS (Tax Saver))
+  119827, // SBI NIFTY INDEX FUND (Index Fund)
+  129046, // Motilal Oswal Flexi Cap Fund (Flexi Cap)
+  119581, // Sundaram Mid Cap Fund (Mid Cap)
+  141925, // Axis Flexi Cap Fund (Flexi Cap)
+  118275, // Canara Robeco Flexi Cap Fund (Flexi Cap)
+  120847, // Quant ELSS Tax Saver Fund (ELSS (Tax Saver))
+  118615, // Edelweiss Balanced Advantage Fund (Balanced Advantage)
+  145206, // Tata Small Cap Fund (Small Cap)
 ];
+

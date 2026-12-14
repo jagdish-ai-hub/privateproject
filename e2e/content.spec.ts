@@ -90,3 +90,23 @@ test('the raster icons really draw the dark ₹ tile, not a placeholder picture'
     expect(Math.min(...px.mark.slice(0, 3)), `${src} ₹ stroke`).toBeGreaterThan(150);
   }
 });
+
+test('robots.txt welcomes AI crawlers and points to llms.txt; every address in llms.txt opens', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  for (const agent of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) expect(robots, agent).toContain(`User-agent: ${agent}`);
+  expect(robots).not.toMatch(/^Disallow:\s*\S/m);
+  expect(robots).toContain('/llms.txt');
+  expect(robots).toMatch(/^Sitemap: https?:\/\/\S+\/sitemap-index\.xml$/m);
+
+  const llms = await request.get('/llms.txt');
+  expect(llms.status()).toBe(200);
+  const text = await llms.text();
+  expect(text).toMatch(/^# Mutual Fund Compare/);
+  const paths = [...text.matchAll(/https:\/\/mutualfundcompare\.in(\/[^\s)]*)/g)].map((m) => m[1].replace(/[.,]$/, ''));
+  expect(paths.length).toBeGreaterThan(10);
+  for (const path of new Set(paths)) {
+    const [file] = path.split('#');
+    const res = await request.get(file);
+    expect(res.status(), `llms.txt links to ${path}`).toBe(200);
+  }
+});
