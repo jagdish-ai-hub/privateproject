@@ -20,7 +20,8 @@
     "check:stages": "node scripts/check-stages.mjs",
     "data:build": "node scripts/build-data.ts",
     "indexnow": "node scripts/indexnow.mjs",
-    "news:image": "node scripts/news-image.mjs"
+    "news:image": "node scripts/news-image.mjs",
+    "test:sample": "node scripts/test-sample.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.2",

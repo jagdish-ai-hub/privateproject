@@ -39,6 +39,7 @@ npm run data:build
 | --- | --- |
 | `npm run dev` | Dev server |
 | `npm run build` | Build all pages into `dist/` (about 25 s for ~8,600 pages) |
+| `npm run test:sample` | Run the link, stage and browser checks on 400 funds, as CI does (CI has only a sample, so a test that expects a particular fund can fail there). Needs the NAV files from `data:build`; your full data is put back afterwards. Run it before pushing |
 | `npm run news:image` | Make the 1200x630 PNG copy of each news featured image that has none. See [docs/NEWS.md](docs/NEWS.md) |
 | `npm run data:build` | Download AMFI and MFapi data, compute everything. Flags in [docs/DATA.md](docs/DATA.md) |
 | `npm test` | Unit tests (Vitest) |
