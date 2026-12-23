@@ -10,6 +10,8 @@
  * - jsonLd: optional array of schema.org objects emitted as JSON-LD
  * - lang: 'en' (default) or 'hi'; sets <html lang>, Open Graph locale and the nav / footer language
  * - alternates: the same page in each language, emitted as hreflang links and shown as a language switch
+ * - image / imageAlt: the picture for link previews (og:image and twitter:image); a 1200x630 PNG path or address
+ * - ogType / publishedTime / modifiedTime: `article` with its dates for news posts (default `website`)
  */
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
@@ -25,11 +27,19 @@ interface Props {
   alternates?: { lang: 'en' | 'hi'; path: string }[];
   /** Keep the page out of search results (it can still be visited and its links followed). Pages not yet open under INDEX_STAGE are also kept out; see src/lib/indexStage.ts. */
   noindex?: boolean;
+  /** Link-preview picture: a path on this site or an absolute address. Defaults to the site-wide /og.png. */
+  image?: string;
+  imageAlt?: string;
+  ogType?: 'website' | 'article';
+  /** ISO dates, written as article:published_time and article:modified_time when ogType is `article`. */
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 // Only a plausible Clarity project id (letters and digits) turns the script on.
 const clarityRaw = import.meta.env.PUBLIC_CLARITY_ID;
 const clarityId = typeof clarityRaw === 'string' && /^[a-z0-9]{6,20}$/i.test(clarityRaw) ? clarityRaw : '';
-const { title, description, path = Astro.url.pathname, jsonLd = [], lang = 'en', alternates = [], noindex = false } = Astro.props;
+const { title, description, path = Astro.url.pathname, jsonLd = [], lang = 'en', alternates = [], noindex = false, image = '/og.png', imageAlt, ogType = 'website', publishedTime, modifiedTime } = Astro.props;
+const imageUrl = new URL(image, Astro.site).toString();
 const hi = lang === 'hi';
 const other = alternates.find((a) => a.lang !== lang);
 const canonical = new URL(path, Astro.site).toString();
@@ -71,14 +81,20 @@ const nav = hi
     {hreflang && <link rel="alternate" hreflang="x-default" href={new URL((alternates.find((a) => a.lang === 'en') ?? alternates[0]).path, Astro.site).toString()} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Mutual Fund Compare" />
     <meta property="og:locale" content={hi ? 'hi_IN' : 'en_IN'} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site).toString()} />
+    <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageUrl} />
+    {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
+    <link rel="alternate" type="application/rss+xml" title="Mutual Fund Compare news" href="/news/feed.xml" />
     <!-- ?v=2: the first icon files held a "broken image" picture; the query makes browsers fetch the redrawn ones. -->
     <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon-48.png?v=2" type="image/png" sizes="48x48" />

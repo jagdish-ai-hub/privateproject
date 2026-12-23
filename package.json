@@ -19,7 +19,8 @@
     "check:site": "node scripts/check-site.mjs",
     "check:stages": "node scripts/check-stages.mjs",
     "data:build": "node scripts/build-data.ts",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "news:image": "node scripts/news-image.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.2",

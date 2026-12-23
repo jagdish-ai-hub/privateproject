@@ -39,6 +39,7 @@ npm run data:build
 | --- | --- |
 | `npm run dev` | Dev server |
 | `npm run build` | Build all pages into `dist/` (about 25 s for ~8,600 pages) |
+| `npm run news:image` | Make the 1200x630 PNG copy of each news featured image that has none. See [docs/NEWS.md](docs/NEWS.md) |
 | `npm run data:build` | Download AMFI and MFapi data, compute everything. Flags in [docs/DATA.md](docs/DATA.md) |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Build a 30-page sample and run the browser tests (Playwright) |
@@ -63,7 +64,7 @@ src/
   content/learn/           the guides (Markdown)
   content/pages/           methodology, about, privacy, disclaimer (Markdown)
 tests/                     unit tests; e2e/ has the browser tests
-docs/                      DATA, CACHING, DESIGN, DEPLOY
+docs/                      DATA, CACHING, DESIGN, DEPLOY, NEWS
 ```
 
 ## The rules this project follows
@@ -81,7 +82,7 @@ docs/                      DATA, CACHING, DESIGN, DEPLOY
 
 ## Documentation
 
-[DATA](docs/DATA.md) · [CACHING](docs/CACHING.md) · [DESIGN](docs/DESIGN.md) · [DEPLOY and ads](docs/DEPLOY.md) ·
+[DATA](docs/DATA.md) · [CACHING](docs/CACHING.md) · [DESIGN](docs/DESIGN.md) · [DEPLOY and ads](docs/DEPLOY.md) · [NEWS](docs/NEWS.md) ·
 [Methodology](src/content/pages/methodology.md)
 
 ## Before you monetise

@@ -1,0 +1,29 @@
+---
+/** "Latest news" on the home page: the newest three posts, each with its picture, date and summary. Hidden when there are none. */
+import { getCollection } from 'astro:content';
+import { longDate, newestFirst, newsImageSvg, newsPath } from '../../lib/news.ts';
+
+const posts = newestFirst(await getCollection('news')).slice(0, 3);
+---
+{posts.length > 0 && (
+  <section class="mt-14" aria-labelledby="news-h" data-testid="latest-news">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="news-h" class="text-2xl font-semibold tracking-tight">Latest news</h2>
+      <a class="text-sm underline" href="/news/">All news</a>
+    </div>
+    <ul class="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((p) => (
+        <li class="overflow-hidden rounded-md border border-line">
+          <a href={newsPath(p.id)} class="block h-full hover:bg-subtle">
+            <img src={newsImageSvg(p.data)} alt={p.data.imageAlt} width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full border-b border-line object-cover" />
+            <div class="p-4">
+              <p class="text-xs text-muted"><time datetime={p.data.datePublished}>{longDate(p.data.datePublished)}</time></p>
+              <h3 class="mt-1 text-sm font-semibold leading-snug">{p.data.title}</h3>
+              <p class="mt-2 text-xs text-muted">{p.data.description}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

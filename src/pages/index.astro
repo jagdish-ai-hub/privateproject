@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Faq from '../components/Faq.astro';
 import TopReturns from '../components/home/TopReturns.astro';
+import LatestNews from '../components/home/LatestNews.astro';
 import { Screener } from '../components/screener/Screener.tsx';
 import { loadScreener } from '../lib/data.ts';
 import { seedFromDefaultView } from '../lib/screener/seed.ts';
@@ -107,6 +108,8 @@ const card = 'rounded-md border border-line p-4';
       ))}
     </div>
   </section>
+
+  <LatestNews />
 
   <section class="mt-14" aria-labelledby="guides-h">
     <div class="flex flex-wrap items-baseline justify-between gap-2">

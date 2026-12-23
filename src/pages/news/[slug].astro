@@ -1,0 +1,48 @@
+---
+/** One news post: picture, headline, byline and the article, all in the page HTML. NewsArticle + Breadcrumb JSON-LD. */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { longDate, newsArticleLd, newsImagePng, newsImageSvg, newsPath } from '../../lib/news.ts';
+import { breadcrumbLd } from '../../lib/seo.ts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news');
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const path = newsPath(entry.id);
+const site = new URL('/', Astro.site).toString();
+---
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  path={path}
+  image={newsImagePng(d)}
+  imageAlt={d.imageAlt}
+  ogType="article"
+  publishedTime={d.datePublished}
+  modifiedTime={d.dateModified}
+  jsonLd={[
+    breadcrumbLd([
+      { name: 'Home', url: site },
+      { name: 'News', url: new URL('/news/', site).toString() },
+      { name: d.title, url: new URL(path, site).toString() },
+    ]),
+    newsArticleLd(entry, site),
+  ]}
+>
+  <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: 'News', href: '/news/' }, { name: d.title }]} />
+  <article class="max-w-3xl">
+    <img src={newsImageSvg(d)} alt={d.imageAlt} width="1200" height="630" fetchpriority="high" class="aspect-[1200/630] w-full rounded-md border border-line object-cover" data-testid="news-image" />
+    <h1 class="mt-5 text-2xl font-semibold leading-tight tracking-tight">{d.title}</h1>
+    <p class="mt-2 text-xs text-muted" data-testid="news-byline">
+      By {d.author} · Published <time datetime={d.datePublished}>{longDate(d.datePublished)}</time>
+      {d.dateModified !== d.datePublished && <> · Updated <time datetime={d.dateModified}>{longDate(d.dateModified)}</time></>}
+    </p>
+    <div class="prose-mf mt-5"><Content /></div>
+  </article>
+  <p class="mt-8 text-sm"><a class="underline" href="/news/">All news</a></p>
+</BaseLayout>

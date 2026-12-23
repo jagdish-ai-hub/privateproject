@@ -18,7 +18,7 @@ const site = process.env.SITE_URL || 'https://mutualfundcompare.in';
 parseStage(process.env.INDEX_STAGE);
 parseTopFunds(process.env.INDEX_FUNDS);
 
-// Sitemap <lastmod>: a guide's own review date; the review date for calculators, scheme and author pages;
+// Sitemap <lastmod>: a guide's or news post's own date; the review date for calculators, scheme and author pages;
 // the newest NAV date for pages built from fund data (home, fund, category and fund-house pages).
 /** @type {Map<string, string>} */
 const guideDates = new Map();
@@ -28,6 +28,16 @@ for (const dir of ['learn', 'learn-hi']) {
   for (const f of readdirSync(base).filter((n) => n.endsWith('.md'))) {
     const m = /^dateModified:\s*"(\d{4}-\d{2}-\d{2})"/m.exec(readFileSync(`${base}/${f}`, 'utf8'));
     if (m) guideDates.set(`${dir === 'learn' ? '' : '/hi'}/learn/${f.replace(/\.md$/, '')}/`, m[1]);
+  }
+}
+// News posts: each page's own `dateModified`, and the newest of them for the /news/ index.
+const newsBase = './src/content/news';
+if (existsSync(newsBase)) {
+  for (const f of readdirSync(newsBase).filter((n) => n.endsWith('.md'))) {
+    const m = /^dateModified:\s*"(\d{4}-\d{2}-\d{2})"/m.exec(readFileSync(`${newsBase}/${f}`, 'utf8'));
+    if (!m) continue;
+    guideDates.set(`/news/${f.replace(/\.md$/, '')}/`, m[1]);
+    if (m[1] > (guideDates.get('/news/') ?? '')) guideDates.set('/news/', m[1]);
   }
 }
 const dataPath = './public/data/screener.json';

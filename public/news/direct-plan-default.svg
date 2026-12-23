@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0f1e3d"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#22c55e"/>
+  <text x="70" y="120" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#22c55e" letter-spacing="2">MUTUAL FUND NEWS</text>
+  <text x="70" y="200" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#ffffff">Direct plans are now</text>
+  <text x="70" y="270" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#ffffff">the default on AMC apps</text>
+  <text x="70" y="330" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#cbd5e1">What it means for your SIP</text>
+  <line x1="70" y1="560" x2="560" y2="560" stroke="#334155" stroke-width="2"/>
+  <polyline points="70,555 170,540 270,515 370,480 470,430 560,370" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="70,555 170,545 270,527 370,500 470,462 560,415" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 10"/>
+  <text x="580" y="378" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#22c55e">Direct</text>
+  <text x="580" y="423" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#94a3b8">Regular</text>
+  <g transform="translate(900,300)">
+    <rect x="-150" y="-130" width="300" height="260" rx="28" fill="#16294f" stroke="#22c55e" stroke-width="3"/>
+    <rect x="-110" y="-80" width="44" height="44" rx="8" fill="#22c55e"/>
+    <polyline points="-100,-58 -90,-48 -74,-68" fill="none" stroke="#0f1e3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="-50" y="-48" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Direct</text>
+    <rect x="-110" y="10" width="44" height="44" rx="8" fill="none" stroke="#94a3b8" stroke-width="3"/>
+    <text x="-50" y="42" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#94a3b8">Regular</text>
+    <text x="0" y="105" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#cbd5e1">Pre-selected from 1 Nov</text>
+  </g>
+  <text x="1130" y="600" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#64748b">mutualfundcompare.in</text>
+</svg>

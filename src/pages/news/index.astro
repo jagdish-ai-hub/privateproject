@@ -1,0 +1,36 @@
+---
+/** News index: every post, newest first, each with its picture, date and summary. Built into the page (no scripts). */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { longDate, newestFirst, newsImageSvg, newsPath } from '../../lib/news.ts';
+import { breadcrumbLd } from '../../lib/seo.ts';
+
+const posts = newestFirst(await getCollection('news'));
+const site = new URL('/', Astro.site).toString();
+---
+<BaseLayout
+  title="Mutual fund news explained in plain language"
+  description="News about Indian mutual funds, SIPs and savings schemes, explained in plain language: what changed, what stayed the same and what it means for your money."
+  path="/news/"
+  jsonLd={[breadcrumbLd([{ name: 'Home', url: site }, { name: 'News', url: new URL('/news/', site).toString() }])]}
+>
+  <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: 'News' }]} />
+  <h1 class="text-2xl font-semibold tracking-tight">Mutual fund news</h1>
+  <p class="mt-1 max-w-3xl text-sm text-muted">What changed for Indian mutual fund and savings investors, explained in plain language. General information, not investment advice. <a class="underline" href="/news/feed.xml">RSS feed</a>.</p>
+  <ul class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="news-list">
+    {posts.map((p) => (
+      <li class="overflow-hidden rounded-md border border-line">
+        <a href={newsPath(p.id)} class="block h-full hover:bg-subtle">
+          <img src={newsImageSvg(p.data)} alt={p.data.imageAlt} width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full border-b border-line object-cover" />
+          <div class="p-4">
+            <p class="text-xs text-muted"><time datetime={p.data.datePublished}>{longDate(p.data.datePublished)}</time></p>
+            <h2 class="mt-1 text-base font-semibold leading-snug">{p.data.title}</h2>
+            <p class="mt-2 text-sm text-muted">{p.data.description}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {posts.length === 0 && <p class="mt-6 text-sm text-muted">No news yet.</p>}
+</BaseLayout>

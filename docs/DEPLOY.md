@@ -51,10 +51,10 @@ language switch still link to it. Rules and code: `src/lib/indexStage.ts`.
 
 | `INDEX_STAGE` | Open to Google | Pages |
 |---|---|---|
-| `en` (default, also when empty) | the hand-written English pages: home, compare, calculators, schemes, guides, about, author, legal | 73 |
-| `core` | + the Hindi pages (66), + the 50 category pages, + 130 released fund pages (`src/data/earlyFunds.ts`, in batches) | 319 |
-| `lists` | + the 55 fund-house pages | 374 |
-| `funds` | + the largest funds by fund size; how many is `INDEX_FUNDS` (default 250) | 374 + N (the released funds count once) |
+| `en` (default, also when empty) | the hand-written English pages: home, compare, calculators, schemes, guides, news, about, author, legal | 75 |
+| `core` | + the Hindi pages (66), + the 50 category pages, + 130 released fund pages (`src/data/earlyFunds.ts`, in batches) | 321 |
+| `lists` | + the 55 fund-house pages | 376 |
+| `funds` | + the largest funds by fund size; how many is `INDEX_FUNDS` (default 250) | 376 + N (the released funds count once) |
 | `all` | + every fund page | about 2,080 |
 
 The shared `/fund/?code=…` page is never listed. A mistyped value (for example `everything`) stops the
