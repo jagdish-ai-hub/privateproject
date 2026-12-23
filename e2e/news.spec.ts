@@ -47,6 +47,18 @@ test.describe('news without JavaScript (everything is in the HTML)', () => {
   });
 });
 
+test('on a wide screen the post has a sidebar next to the article: contents list, tool links, all news', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(POST);
+  const side = page.getByTestId('news-sidebar');
+  await expect(side).toBeVisible();
+  const [a, s] = await Promise.all([page.locator('article').boundingBox(), side.boundingBox()]);
+  expect((s as { x: number }).x).toBeGreaterThan((a as { x: number; width: number }).x + (a as { width: number }).width); // beside it, not below
+  await expect(side.getByRole('link', { name: 'What didn’t change' })).toHaveAttribute('href', /^#/);
+  await expect(side.getByRole('link', { name: 'SIP calculator' })).toHaveAttribute('href', '/tools/sip-calculator/');
+  await expect(side.getByRole('link', { name: 'All news' })).toHaveAttribute('href', '/news/');
+});
+
 test('a post carries NewsArticle and Breadcrumb JSON-LD with headline, description, both dates, author and the PNG image', async ({ page }) => {
   await page.goto(POST);
   const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((b) => JSON.parse(b) as Record<string, unknown>);

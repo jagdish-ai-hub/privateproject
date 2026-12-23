@@ -3,7 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { longDate, newsArticleLd, newsImagePng, newsImageSvg, newsPath } from '../../lib/news.ts';
+import { longDate, newestFirst, newsArticleLd, newsImagePng, newsImageSvg, newsPath } from '../../lib/news.ts';
 import { breadcrumbLd } from '../../lib/seo.ts';
 
 export async function getStaticPaths() {
@@ -11,7 +11,9 @@ export async function getStaticPaths() {
   return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const others = newestFirst(await getCollection('news')).filter((p) => p.id !== entry.id).slice(0, 3);
+const toc = headings.filter((h) => h.depth === 2);
 const d = entry.data;
 const path = newsPath(entry.id);
 const site = new URL('/', Astro.site).toString();
@@ -35,14 +37,45 @@ const site = new URL('/', Astro.site).toString();
   ]}
 >
   <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: 'News', href: '/news/' }, { name: d.title }]} />
-  <article class="max-w-3xl">
-    <img src={newsImageSvg(d)} alt={d.imageAlt} width="1200" height="630" fetchpriority="high" class="aspect-[1200/630] w-full rounded-md border border-line object-cover" data-testid="news-image" />
-    <h1 class="mt-5 text-2xl font-semibold leading-tight tracking-tight">{d.title}</h1>
-    <p class="mt-2 text-xs text-muted" data-testid="news-byline">
-      By {d.author} · Published <time datetime={d.datePublished}>{longDate(d.datePublished)}</time>
-      {d.dateModified !== d.datePublished && <> · Updated <time datetime={d.dateModified}>{longDate(d.dateModified)}</time></>}
-    </p>
-    <div class="prose-mf mt-5"><Content /></div>
-  </article>
-  <p class="mt-8 text-sm"><a class="underline" href="/news/">All news</a></p>
+  <div class="lg:grid lg:grid-cols-[minmax(0,44rem)_17rem] lg:gap-12">
+    <article>
+      <img src={newsImageSvg(d)} alt={d.imageAlt} width="1200" height="630" fetchpriority="high" class="aspect-[1200/630] w-full rounded-md border border-line object-cover" data-testid="news-image" />
+      <h1 class="mt-5 text-2xl font-semibold leading-tight tracking-tight">{d.title}</h1>
+      <p class="mt-2 text-xs text-muted" data-testid="news-byline">
+        By {d.author} · Published <time datetime={d.datePublished}>{longDate(d.datePublished)}</time>
+        {d.dateModified !== d.datePublished && <> · Updated <time datetime={d.dateModified}>{longDate(d.dateModified)}</time></>}
+      </p>
+      <div class="prose-mf mt-5"><Content /></div>
+    </article>
+    <aside class="mt-10 space-y-6 text-sm lg:mt-0" data-testid="news-sidebar" aria-label="Related">
+      <div class="space-y-6 lg:sticky lg:top-6">
+        {toc.length > 1 && (
+          <nav class="hidden lg:block" aria-labelledby="toc-h">
+            <h2 id="toc-h" class="text-xs font-semibold uppercase tracking-wide text-muted">In this article</h2>
+            <ul class="mt-2 space-y-1.5 border-l border-line pl-3">
+              {toc.map((h) => <li><a class="block py-0.5 hover:underline" href={`#${h.slug}`}>{h.text}</a></li>)}
+            </ul>
+          </nav>
+        )}
+        <section aria-labelledby="try-h" class="rounded-md border border-line p-4">
+          <h2 id="try-h" class="text-xs font-semibold uppercase tracking-wide text-muted">Check it yourself</h2>
+          <ul class="mt-2 space-y-2">
+            <li><a class="underline" href="/compare/">Compare two funds side by side</a></li>
+            <li><a class="underline" href="/tools/sip-calculator/">SIP calculator</a></li>
+            <li><a class="underline" href="/learn/direct-vs-regular-mutual-funds/">Direct vs regular plans, explained</a></li>
+            <li><a class="underline" href="/learn/expense-ratio-and-exit-load/">Expense ratio and exit load</a></li>
+          </ul>
+        </section>
+        {others.length > 0 && (
+          <section aria-labelledby="more-h">
+            <h2 id="more-h" class="text-xs font-semibold uppercase tracking-wide text-muted">More news</h2>
+            <ul class="mt-2 space-y-2">
+              {others.map((p) => <li><a class="underline" href={newsPath(p.id)}>{p.data.title}</a></li>)}
+            </ul>
+          </section>
+        )}
+        <p><a class="underline" href="/news/">All news</a></p>
+      </div>
+    </aside>
+  </div>
 </BaseLayout>
