@@ -246,17 +246,21 @@ test('the home page opens on the largest Direct Growth equity funds, and says so
 
 test('searching finds a fund of any type, and the link can be shared', async ({ page }) => {
   const data = await loadData(page);
-  const liquid = data.name.findIndex((n, i) => data.dict.assetClass[data.assetClass[i]] !== 'Equity' && data.dict.plan[data.plan[i]] === 'direct' && data.dict.option[data.option[i]] === 'growth' && /liquid/i.test(n));
-  expect(liquid).toBeGreaterThanOrEqual(0);
+  // A search word for a fund that is not equity (the default filter), so the search has to reach past it. CI builds a
+  // small sample of funds that changes with the data, so the word is picked from what the sample holds.
+  const other = data.name.filter((_, i) => data.dict.assetClass[data.assetClass[i]] !== 'Equity' && data.dict.plan[data.plan[i]] === 'direct' && data.dict.option[data.option[i]] === 'growth');
+  const word = ['liquid', 'overnight', 'gilt', 'bond', 'debt', 'duration', 'gold', 'hybrid', 'arbitrage', 'index'].find((w) => other.some((n) => new RegExp(w, 'i').test(n)));
+  expect(word, 'the data has a non-equity direct growth fund to search for').toBeTruthy();
+  const match = new RegExp(word as string, 'i');
   await page.goto('/');
   await expect(showing(page)).toBeVisible();
-  await page.getByLabel('Search funds').fill('liquid');
-  await expect(page).toHaveURL(/q=liquid/);
+  await page.getByLabel('Search funds').fill(word as string);
+  await expect(page).toHaveURL(new RegExp(`q=${word}`));
   expect(page.url()).not.toContain('type=');
-  await expect(firstRowName(page)).toContainText(/liquid/i);
-  await page.goto('/?q=liquid');
+  await expect(firstRowName(page)).toContainText(match);
+  await page.goto(`/?q=${word}`);
   await expect(showing(page)).toBeVisible();
-  await expect(firstRowName(page)).toContainText(/liquid/i);
+  await expect(firstRowName(page)).toContainText(match);
 });
 
 test.describe('theme on a device set to dark', () => {
