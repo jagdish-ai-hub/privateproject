@@ -6,6 +6,11 @@ dateModified: "2026-12-23"
 author: "Jagdish"
 image: "direct-plan-default"
 imageAlt: "Direct plans are now the default on AMC apps, with a growth chart where the direct plan line ends above the regular plan line"
+links:
+  - { label: "Compare two funds side by side", href: "/compare/" }
+  - { label: "SIP calculator", href: "/tools/sip-calculator/" }
+  - { label: "Direct vs regular plans, explained", href: "/learn/direct-vs-regular-mutual-funds/" }
+  - { label: "Expense ratio and exit load", href: "/learn/expense-ratio-and-exit-load/" }
 ---
 Opened a fund house app lately to start a SIP? You might have spotted something different. The plan that’s ticked by default is now the direct plan, not the regular one.
 

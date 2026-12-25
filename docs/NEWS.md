@@ -15,6 +15,8 @@ News lives under `/news/`. Each post is one Markdown file; everything else (inde
    author: "Jagdish"               # optional, default Jagdish
    image: "direct-plan-default"    # file name (no extension) of the featured image in public/news/
    imageAlt: "What the picture shows"
+   links:                          # optional: the sidebar box "Check it yourself"; the site's own pages only
+     - { label: "SIP calculator", href: "/tools/sip-calculator/" }
    ---
    ```
 

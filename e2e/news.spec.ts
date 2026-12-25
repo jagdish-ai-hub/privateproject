@@ -2,15 +2,20 @@ import { expect, test } from '@playwright/test';
 
 const SLUG = 'direct-plan-default-amc-apps-sip-explained';
 const POST = `/news/${SLUG}/`;
+/** The newest post (published 25 Dec 2026): it leads the index, the home block and the feed. */
+const NEWEST = '/news/arbitrage-funds-vs-liquid-funds/';
 
 test.describe('news without JavaScript (everything is in the HTML)', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('the index lists the post, newest first, with picture, date and summary', async ({ page }) => {
+  test('the index lists the posts, newest first, with picture, date and summary', async ({ page }) => {
     await page.goto('/news/');
     await expect(page.getByRole('heading', { level: 1, name: 'Mutual fund news' })).toBeVisible();
-    const card = page.getByTestId('news-list').locator('li').first();
-    await expect(card.locator('a')).toHaveAttribute('href', POST);
+    const cards = page.getByTestId('news-list').locator('li');
+    await expect(cards.first().locator('a')).toHaveAttribute('href', NEWEST);
+    const dates = await cards.locator('time').evaluateAll((els) => els.map((e) => e.getAttribute('datetime') as string));
+    expect(dates).toEqual([...dates].sort().reverse());
+    const card = cards.filter({ has: page.locator(`a[href="${POST}"]`) });
     await expect(card.locator('img')).toHaveAttribute('src', '/news/direct-plan-default.svg');
     await expect(card.locator('time')).toHaveText('23 December 2026');
     await expect(card.getByRole('heading', { level: 2 })).toContainText('Direct plans are now the default');
@@ -115,10 +120,10 @@ test('the sitemap lists /news/ and the post, each with a lastmod', async ({ requ
   const res = await request.get('/sitemap-en-0.xml');
   expect(res.status()).toBe(200);
   const xml = await res.text();
-  for (const path of ['/news/', POST]) {
+  for (const [path, date] of [['/news/', '2026-12-25'], [POST, '2026-12-23'], [NEWEST, '2026-12-25']]) {
     const m = new RegExp(`<loc>[^<]*${path.replace(/\//g, '\\/')}</loc><lastmod>(\\d{4}-\\d{2}-\\d{2})`).exec(xml);
     expect(m, path).not.toBeNull();
-    expect((m as RegExpExecArray)[1]).toBe('2026-12-23');
+    expect((m as RegExpExecArray)[1], path).toBe(date);
   }
 });
 
@@ -130,16 +135,33 @@ test('the home page shows a "Latest news" block with the newest posts (at most t
   const cards = block.locator('li');
   expect(await cards.count()).toBeGreaterThanOrEqual(1);
   expect(await cards.count()).toBeLessThanOrEqual(3);
-  await expect(cards.first().locator('a')).toHaveAttribute('href', POST);
-  await expect(cards.first().locator('img')).toHaveAttribute('src', '/news/direct-plan-default.svg');
+  await expect(cards.first().locator('a')).toHaveAttribute('href', NEWEST);
+  await expect(cards.first().locator('img')).toHaveAttribute('src', '/news/arbitrage-vs-liquid-funds.svg');
   await expect(block.getByRole('link', { name: 'All news' })).toHaveAttribute('href', '/news/');
 });
 
 test('the news pages fit a phone screen without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/news/', POST, '/']) {
+  for (const path of ['/news/', POST, NEWEST, '/']) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
+});
+
+test('the arbitrage vs liquid post: picture, table, its own sidebar links, markup and no draft header', async ({ page }) => {
+  await page.goto(NEWEST);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Arbitrage funds vs liquid funds: where should money you need in a few months sit?');
+  expect(await page.getByTestId('news-image').evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('article table tbody tr')).toHaveCount(9);
+  const text = await page.locator('article').innerText();
+  for (const draftOnly of ['Meta description', 'Suggested internal links', 'Draft for', 'Slug:', 'Featured image', '<svg']) expect(text).not.toContain(draftOnly);
+  await expect(page.locator('article em').last()).toHaveText('This is for information only and is not investment advice.');
+  // every internal link in the article and sidebar opens
+  const hrefs = await page.locator('article a[href^="/"], [data-testid=news-sidebar] a[href^="/"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('href') as string))]);
+  expect(hrefs).toEqual(expect.arrayContaining(['/#screener', '/learn/mutual-fund-taxation-india/', '/learn/debt-mutual-funds-explained/', '/learn/hybrid-mutual-funds-explained/', '/learn/expense-ratio-and-exit-load/']));
+  expect(hrefs).not.toContain('/tools/sip-calculator/'); // that one belongs to the other post
+  for (const href of hrefs) expect((await page.request.get(href)).status(), href).toBe(200);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/news\/arbitrage-vs-liquid-funds\.png$/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Liquid funds and arbitrage funds both hold short-term money/);
 });

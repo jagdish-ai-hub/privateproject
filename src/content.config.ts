@@ -53,6 +53,8 @@ const news = defineCollection({
     /** File name (no extension) of the featured image in public/news/: <image>.svg on the page, <image>.png for link previews. */
     image: z.string().regex(/^[a-z0-9-]+$/),
     imageAlt: z.string().min(10),
+    /** Links in the post's sidebar box "Check it yourself": the site's own tools and guides on the topic. */
+    links: z.array(z.object({ label: z.string(), href: z.string().regex(/^\//) })).default([]),
   }),
 });
 

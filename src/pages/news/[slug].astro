@@ -15,6 +15,7 @@ const { Content, headings } = await render(entry);
 const others = newestFirst(await getCollection('news')).filter((p) => p.id !== entry.id).slice(0, 3);
 const toc = headings.filter((h) => h.depth === 2);
 const d = entry.data;
+const links = d.links.length > 0 ? d.links : [{ label: 'Mutual fund screener', href: '/#screener' }, { label: 'Compare two funds side by side', href: '/compare/' }];
 const path = newsPath(entry.id);
 const site = new URL('/', Astro.site).toString();
 ---
@@ -60,10 +61,7 @@ const site = new URL('/', Astro.site).toString();
         <section aria-labelledby="try-h" class="rounded-md border border-line p-4">
           <h2 id="try-h" class="text-xs font-semibold uppercase tracking-wide text-muted">Check it yourself</h2>
           <ul class="mt-2 space-y-2">
-            <li><a class="underline" href="/compare/">Compare two funds side by side</a></li>
-            <li><a class="underline" href="/tools/sip-calculator/">SIP calculator</a></li>
-            <li><a class="underline" href="/learn/direct-vs-regular-mutual-funds/">Direct vs regular plans, explained</a></li>
-            <li><a class="underline" href="/learn/expense-ratio-and-exit-load/">Expense ratio and exit load</a></li>
+            {links.map((l) => <li><a class="underline" href={l.href}>{l.label}</a></li>)}
           </ul>
         </section>
         {others.length > 0 && (
