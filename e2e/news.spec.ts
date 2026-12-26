@@ -173,6 +173,11 @@ test('news pages offer "Add to favorites on Google" as a plain link, with no Goo
     await expect(link).toHaveCount(1);
     await expect(link).toHaveAttribute('href', /^https:\/\/www\.google\.com\/preferences\/favorites\?q=[a-z0-9.-]+$/);
     await expect(link).toHaveAttribute('target', '_blank');
+    // after the content, and before the sidebar suggestions in reading order
+    const after = path === '/news/' ? '[data-testid=news-list]' : 'article .prose-mf';
+    const box = page.getByTestId('add-to-favorites');
+    expect(await box.evaluate((el, sel) => Boolean((document.querySelector(sel) as Element).compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING), after), path).toBe(true);
+    if (path !== '/news/') expect(await box.evaluate((el) => Boolean(el.compareDocumentPosition(document.querySelector('[data-testid=news-sidebar]') as Element) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
     expect(await page.locator('script[src*="google"]').count()).toBe(0);
   }
 });

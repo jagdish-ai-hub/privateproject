@@ -19,7 +19,6 @@ const site = new URL('/', Astro.site).toString();
   <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: 'News' }]} />
   <h1 class="text-2xl font-semibold tracking-tight">Mutual fund news</h1>
   <p class="mt-1 max-w-3xl text-sm text-muted">What changed for Indian mutual fund and savings investors, explained in plain language. General information, not investment advice. <a class="underline" href="/news/feed.xml">RSS feed</a>.</p>
-  <div class="mt-3"><AddToFavorites /></div>
   <ul class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="news-list">
     {posts.map((p) => (
       <li class="overflow-hidden rounded-md border border-line">
@@ -35,4 +34,5 @@ const site = new URL('/', Astro.site).toString();
     ))}
   </ul>
   {posts.length === 0 && <p class="mt-6 text-sm text-muted">No news yet.</p>}
+  <div class="mt-8 max-w-[44rem]"><AddToFavorites /></div>
 </BaseLayout>

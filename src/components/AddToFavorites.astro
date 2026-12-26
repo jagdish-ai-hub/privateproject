@@ -1,13 +1,17 @@
 ---
 /**
  * "Add to favorites on Google": readers who pick the site see it more often in their own Top Stories, AI Mode and AI
- * Overviews. A plain link to Google's page for it (no Google script on our pages, nothing to register).
+ * Overviews. A plain link to Google's page for it (no Google script on our pages, nothing to register). Shown after
+ * the content, as a tinted box with a filled blue button so it is easy to see in both themes.
  * https://developers.google.com/search/docs/appearance/preferred-sources
  */
 const host = new URL(Astro.site ?? 'https://mutualfundcompare.in').hostname;
 const href = `https://www.google.com/preferences/favorites?q=${encodeURIComponent(host)}`;
 ---
-<a href={href} target="_blank" rel="noopener" class="inline-flex min-h-9 items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm font-medium hover:bg-subtle" data-testid="add-to-favorites">
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17.3l-5.38 2.85 1.03-6L3.3 9.9l6-.9z" /></svg>
-  Add to favorites on Google
-</a>
+<div class="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#1a56db]/40 bg-[#1a56db]/10 p-4" data-testid="add-to-favorites">
+  <p class="text-sm font-medium">Liked this? See more from us in your Google Search.</p>
+  <a href={href} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a56db] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e429f]">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="#fbbf24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
+    Add to favorites on Google
+  </a>
+</div>
