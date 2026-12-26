@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 const SLUG = 'direct-plan-default-amc-apps-sip-explained';
 const POST = `/news/${SLUG}/`;
 /** The arbitrage vs liquid funds post (25 Dec 2026). */
+/** Google's button script. Tests never load the real one. */
+const GOOGLE_SCRIPT = 'https://news.google.com/swg/js/v1/publisher.js';
 const ARB = '/news/arbitrage-funds-vs-liquid-funds/';
 /** The newest post (published 26 Dec 2026): it leads the index, the home block and the feed. */
 const NEWEST = '/news/what-is-swp-systematic-withdrawal-plan/';
@@ -52,6 +54,10 @@ test.describe('news without JavaScript (everything is in the HTML)', () => {
       expect(response.status()).toBe(200);
     }
   });
+});
+
+test.beforeEach(async ({ page }) => {
+  await page.route(GOOGLE_SCRIPT, (r) => r.abort());
 });
 
 test('on a wide screen the post has a sidebar next to the article: contents list, tool links, all news', async ({ page }) => {
@@ -168,19 +174,33 @@ test('the arbitrage vs liquid post: picture, table, its own sidebar links, marku
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Liquid funds and arbitrage funds both hold short-term money/);
 });
 
-test('news pages offer "Add to favorites on Google" as a plain link, with no Google script', async ({ page }) => {
+test('news pages load Google\'s favorites button, with a plain link if its script is blocked', async ({ page }) => {
   for (const path of ['/news/', POST, NEWEST]) {
     await page.goto(path);
-    const link = page.getByRole('link', { name: 'Add to favorites on Google' });
-    await expect(link).toHaveCount(1);
+    const box = page.getByTestId('add-to-favorites');
+    await expect(box.locator('[google-favorites-btn]')).toHaveAttribute('data-label', 'source');
+    await expect(page.locator('script[src="https://news.google.com/swg/js/v1/publisher.js"]')).toHaveCount(1);
+    // Google's script is blocked in these tests, so the backup link is what a reader with a blocker sees.
+    const link = box.getByRole('link', { name: 'Add to favorites on Google' });
+    await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', /^https:\/\/www\.google\.com\/preferences\/favorites\?q=[a-z0-9.-]+$/);
     await expect(link).toHaveAttribute('target', '_blank');
     // after the content, and before the sidebar suggestions in reading order
     const after = path === '/news/' ? '[data-testid=news-list]' : 'article .prose-mf';
-    const box = page.getByTestId('add-to-favorites');
     expect(await box.evaluate((el, sel) => Boolean((document.querySelector(sel) as Element).compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING), after), path).toBe(true);
     if (path !== '/news/') expect(await box.evaluate((el) => Boolean(el.compareDocumentPosition(document.querySelector('[data-testid=news-sidebar]') as Element) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-    expect(await page.locator('script[src*="google"]').count()).toBe(0);
+  }
+});
+
+test('once Google\'s button is drawn the backup link is hidden, and other pages never load the script', async ({ page }) => {
+  // Stand-in for Google's script: it marks the element and draws into a shadow root, as the real one does.
+  await page.route(GOOGLE_SCRIPT, (r) => r.fulfill({ contentType: 'text/javascript', body: "for (const el of document.querySelectorAll('[google-favorites-btn]')) { el.setAttribute('data-initialized', 'true'); el.attachShadow({ mode: 'open' }).innerHTML = '<button>Add source to favorites</button>'; }" }));
+  await page.goto(NEWEST);
+  await expect(page.getByRole('button', { name: 'Add source to favorites' })).toBeVisible();
+  await expect(page.locator('[data-testid=add-to-favorites] [data-fallback]')).toBeHidden();
+  for (const path of ['/', '/tools/swp-calculator/', '/learn/what-is-sip/', '/privacy/']) {
+    await page.goto(path);
+    expect(await page.locator('script[src*="news.google.com"]').count(), path).toBe(0);
   }
 });
 
