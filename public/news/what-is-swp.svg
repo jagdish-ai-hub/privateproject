@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0B1F3A"/>
+  <rect x="0" y="590" width="1200" height="40" fill="#13294B"/>
+  <text x="80" y="200" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" fill="#FFFFFF">What is an SWP?</text>
+  <text x="80" y="275" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#9FE3B8">A fixed monthly payout from your mutual fund</text>
+  <text x="80" y="330" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#C7D2E0">How it works · How it's taxed · When it runs out</text>
+  <g fill="#22C55E">
+    <rect x="80" y="400" width="70" height="170" rx="6"/>
+    <rect x="170" y="425" width="70" height="145" rx="6"/>
+    <rect x="260" y="450" width="70" height="120" rx="6"/>
+    <rect x="350" y="475" width="70" height="95" rx="6"/>
+    <rect x="440" y="500" width="70" height="70" rx="6"/>
+  </g>
+  <circle cx="930" cy="420" r="130" fill="#22C55E"/>
+  <circle cx="930" cy="420" r="106" fill="none" stroke="#0B1F3A" stroke-width="6"/>
+  <text x="930" y="470" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="700" fill="#0B1F3A">₹</text>
+  <path d="M 600 470 L 760 470" stroke="#9FE3B8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 735 445 L 765 470 L 735 495" fill="none" stroke="#9FE3B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="618" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#C7D2E0">mutualfundcompare.in</text>
+</svg>

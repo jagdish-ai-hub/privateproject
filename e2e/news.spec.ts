@@ -2,8 +2,10 @@ import { expect, test } from '@playwright/test';
 
 const SLUG = 'direct-plan-default-amc-apps-sip-explained';
 const POST = `/news/${SLUG}/`;
-/** The newest post (published 25 Dec 2026): it leads the index, the home block and the feed. */
-const NEWEST = '/news/arbitrage-funds-vs-liquid-funds/';
+/** The arbitrage vs liquid funds post (25 Dec 2026). */
+const ARB = '/news/arbitrage-funds-vs-liquid-funds/';
+/** The newest post (published 26 Dec 2026): it leads the index, the home block and the feed. */
+const NEWEST = '/news/what-is-swp-systematic-withdrawal-plan/';
 
 test.describe('news without JavaScript (everything is in the HTML)', () => {
   test.use({ javaScriptEnabled: false });
@@ -120,7 +122,7 @@ test('the sitemap lists /news/ and the post, each with a lastmod', async ({ requ
   const res = await request.get('/sitemap-en-0.xml');
   expect(res.status()).toBe(200);
   const xml = await res.text();
-  for (const [path, date] of [['/news/', '2026-12-25'], [POST, '2026-12-23'], [NEWEST, '2026-12-25']]) {
+  for (const [path, date] of [['/news/', '2026-12-26'], [POST, '2026-12-23'], [ARB, '2026-12-25'], [NEWEST, '2026-12-26']]) {
     const m = new RegExp(`<loc>[^<]*${path.replace(/\//g, '\\/')}</loc><lastmod>(\\d{4}-\\d{2}-\\d{2})`).exec(xml);
     expect(m, path).not.toBeNull();
     expect((m as RegExpExecArray)[1], path).toBe(date);
@@ -136,7 +138,7 @@ test('the home page shows a "Latest news" block with the newest posts (at most t
   expect(await cards.count()).toBeGreaterThanOrEqual(1);
   expect(await cards.count()).toBeLessThanOrEqual(3);
   await expect(cards.first().locator('a')).toHaveAttribute('href', NEWEST);
-  await expect(cards.first().locator('img')).toHaveAttribute('src', '/news/arbitrage-vs-liquid-funds.svg');
+  await expect(cards.first().locator('img')).toHaveAttribute('src', '/news/what-is-swp.svg');
   await expect(block.getByRole('link', { name: 'All news' })).toHaveAttribute('href', '/news/');
 });
 
@@ -150,7 +152,7 @@ test('the news pages fit a phone screen without sideways scrolling', async ({ pa
 });
 
 test('the arbitrage vs liquid post: picture, table, its own sidebar links, markup and no draft header', async ({ page }) => {
-  await page.goto(NEWEST);
+  await page.goto(ARB);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Arbitrage funds vs liquid funds: where should money you need in a few months sit?');
   expect(await page.getByTestId('news-image').evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   await expect(page.locator('article table tbody tr')).toHaveCount(9);
@@ -185,4 +187,20 @@ test('news pages offer "Add to favorites on Google" as a plain link, with no Goo
 test('open pages let Google show large pictures; held-back pages stay noindex', async ({ page }) => {
   await page.goto(NEWEST);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'max-image-preview:large');
+});
+
+test('the SWP explainer: picture, article, links to the SWP calculator, and nothing from the draft', async ({ page }) => {
+  await page.goto(NEWEST);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What is an SWP? How a systematic withdrawal plan pays you from your mutual fund');
+  expect(await page.getByTestId('news-image').evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  const text = await page.locator('article').innerText();
+  for (const draftOnly of ['Post type', 'Meta description', 'Suggested URL', 'Internal links', 'Notes for Jagdish', 'Featured image', '<svg']) expect(text).not.toContain(draftOnly);
+  await expect(page.locator('article em').last()).toHaveText('This is for information only and is not investment advice.');
+  await expect(page.locator('article').getByRole('link', { name: 'SWP calculator' })).toHaveAttribute('href', '/tools/swp-calculator/');
+  await expect(page.getByTestId('news-sidebar').getByRole('link', { name: 'SWP calculator' })).toHaveAttribute('href', '/tools/swp-calculator/');
+  const hrefs = await page.locator('article a[href^="/"], [data-testid=news-sidebar] a[href^="/"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('href') as string))]);
+  expect(hrefs).toEqual(expect.arrayContaining(['/tools/swp-calculator/', '/learn/what-is-nav-in-mutual-funds/', '/learn/expense-ratio-and-exit-load/', '/learn/mutual-fund-taxation-india/', '/learn/what-is-sip/']));
+  for (const href of hrefs) expect((await page.request.get(href)).status(), href).toBe(200);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/news\/what-is-swp\.png$/);
+  await expect(page.getByTestId('add-to-favorites')).toBeVisible();
 });
