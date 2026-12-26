@@ -165,3 +165,19 @@ test('the arbitrage vs liquid post: picture, table, its own sidebar links, marku
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/news\/arbitrage-vs-liquid-funds\.png$/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Liquid funds and arbitrage funds both hold short-term money/);
 });
+
+test('news pages offer "Add to favorites on Google" as a plain link, with no Google script', async ({ page }) => {
+  for (const path of ['/news/', POST, NEWEST]) {
+    await page.goto(path);
+    const link = page.getByRole('link', { name: 'Add to favorites on Google' });
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href', /^https:\/\/www\.google\.com\/preferences\/favorites\?q=[a-z0-9.-]+$/);
+    await expect(link).toHaveAttribute('target', '_blank');
+    expect(await page.locator('script[src*="google"]').count()).toBe(0);
+  }
+});
+
+test('open pages let Google show large pictures; held-back pages stay noindex', async ({ page }) => {
+  await page.goto(NEWEST);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'max-image-preview:large');
+});

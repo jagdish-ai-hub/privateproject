@@ -3,6 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AddToFavorites from '../../components/AddToFavorites.astro';
 import { longDate, newestFirst, newsArticleLd, newsImagePng, newsImageSvg, newsPath } from '../../lib/news.ts';
 import { breadcrumbLd } from '../../lib/seo.ts';
 
@@ -46,6 +47,7 @@ const site = new URL('/', Astro.site).toString();
         By {d.author} · Published <time datetime={d.datePublished}>{longDate(d.datePublished)}</time>
         {d.dateModified !== d.datePublished && <> · Updated <time datetime={d.dateModified}>{longDate(d.dateModified)}</time></>}
       </p>
+      <div class="mt-3"><AddToFavorites /></div>
       <div class="prose-mf mt-5"><Content /></div>
     </article>
     <aside class="mt-10 space-y-6 text-sm lg:mt-0" data-testid="news-sidebar" aria-label="Related">

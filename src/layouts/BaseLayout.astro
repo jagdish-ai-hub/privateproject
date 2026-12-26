@@ -76,7 +76,7 @@ const nav = hi
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {!listed && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={listed ? 'max-image-preview:large' : 'noindex, follow'} />
     {hreflang && alternates.map((a) => <link rel="alternate" hreflang={a.lang === 'hi' ? 'hi-IN' : 'en-IN'} href={new URL(a.path, Astro.site).toString()} />)}
     {hreflang && <link rel="alternate" hreflang="x-default" href={new URL((alternates.find((a) => a.lang === 'en') ?? alternates[0]).path, Astro.site).toString()} />}
     <meta property="og:title" content={fullTitle} />

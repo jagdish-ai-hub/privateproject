@@ -34,6 +34,8 @@ Nothing else needs editing: the index page, the home page "Latest news" block (n
 
 - **`/news/`**: every post, newest first (same-day posts by title), each with picture, date and summary. Plain HTML, no scripts.
 - **`/news/<slug>/`**: picture, headline, "By <author> · Published <date>" (plus "Updated" when `dateModified` differs), the article, a link back to all news. JSON-LD `NewsArticle` (headline, description, datePublished, dateModified, author, image as the PNG, publisher) and `BreadcrumbList`. `og:type` is `article` with published and modified times.
+- **"Add to favorites on Google"** (under the byline, and on `/news/`): a plain link to `https://www.google.com/preferences/favorites?q=mutualfundcompare.in`. A reader who adds the site sees it more often in their own Top Stories, AI Mode and AI Overviews. No registration and no Google script. It does not change Discover or the Google News app. Component: `src/components/AddToFavorites.astro`.
+- **Large pictures:** every page open to search engines carries `<meta name="robots" content="max-image-preview:large">`, so Google may show a post's picture large (held-back pages keep `noindex, follow`).
 - **`/news/feed.xml`**: RSS 2.0, newest first, absolute links. Every page links to it with `<link rel="alternate" type="application/rss+xml">`.
 - **Sitemap**: `/news/` and each post are in `sitemap-en-0.xml` with `lastmod` (the post's `dateModified`; for the index the newest of them). They count toward the `en` stage like the other English pages.
 
